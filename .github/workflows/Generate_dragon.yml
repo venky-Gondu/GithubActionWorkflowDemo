@@ -9,17 +9,23 @@ jobs :
         steps :
             - name : Checkout Repo
               uses : actions/checkout@v7
+
+            - name : Print the Dragon using cowsay
+              run : |
+                chmod +x ./ascii-script.sh
+                ./ascii-script.sh
             
-            - name : Install Cowsay Program
-              run : sudo apt-get install cowsay -y
+            # - name : Install Cowsay Program
+            #   run : sudo apt-get install cowsay -y
             
-            - name : Excute command to display dragon
-              run : cowsay -f dragon "Run for cover I'm the Dragon .... RUN " >> dragon.txt
+            # - name : Excute command to display dragon
+            #   run : cowsay -f dragon "Run for cover I'm the Dragon .... RUN " >> dragon.txt
             
-            - name : Test the file Exists
-              run : grep -i "dragon" dragon.txt
-            - name : Read the file
-              run : cat dragon.txt
+            # - name : Test the file Exists
+            #   run : grep -i "dragon" dragon.txt
+            # - name : Read the file
+            #   run : cat dragon.txt
             
-            - name : checkout files
-              run : ls -lta
+            # - name : checkout files
+            #   run : ls -lta 
+
