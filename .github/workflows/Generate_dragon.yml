@@ -22,7 +22,7 @@ jobs:
         run: cowsay -f /usr/share/cowsay/cows/dragon.cow "Run for cover I'm the Dragon .... RUN " >> dragon.txt
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v8
+        uses: actions/upload-artifact@v7
         with:
           name: Dragon-Script
           path: dragon.txt
