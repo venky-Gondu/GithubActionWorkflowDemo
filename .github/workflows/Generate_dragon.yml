@@ -1,63 +1,61 @@
-name : Generate_dragon
+name: Generate_dragon
 
-on :
-    push
+on:
+  push:
 
-jobs :
-    build_job : 
-        runs-on : ubuntu-latest
-        steps :
-            - name : Checkout Repo
-              uses : actions/checkout@v7
+jobs:
+  build_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
 
-            # - name : Print the Dragon using cowsay
-            #   run : |
-            #     chmod +x ./ascii-script.sh
-            #     ./ascii-script.sh
-            
-            - name : Install Cowsay Program
-              run : sudo apt-get install cowsay -y
-            
-            - name : Excute command to display dragon
-              run : cowsay -f dragon "Run for cover I'm the Dragon .... RUN " >> dragon.txt
+      # - name: Print the Dragon using cowsay
+      #   run: |
+      #     chmod +x ./ascii-script.sh
+      #     ./ascii-script.sh
 
-            - name : Upload articats
-            - uses : actions/upload-artifact@v7
-              with : 
-                name : Dragon-Script
-                path : dragon.txt
-            
-    test_job :
-        runs-on : ubuntu-latest
-        steps:
-            - name : Download Artifacts
-            - uses: actions/download-artifact@v8
-              with: 
-                name: Dragon-Script
-            
-            - name: Display structure of downloaded files
-              run: ls -R
-            
-            - name : Test the file Exists
-              run : grep -i "dragon" dragon.txt
+      - name: Install Cowsay Program
+        run: sudo apt-get update && sudo apt-get install -y cowsay
 
+      - name: Execute command to display dragon
+        run: cowsay -f /usr/share/cowsay/cows/dragon.cow "Run for cover I'm the Dragon .... RUN " >> dragon.txt
 
-    deploy_job :
-        runs-on : ubuntu-latest
-        steps :
-            - name : Download Artifacts
-            - uses: actions/download-artifact@v8
-              with: 
-                name: Dragon-Script
-            
-            - name: Display structure of downloaded files
-              run: ls -R
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dragon-Script
+          path: dragon.txt
 
-            - name : checkout files
-              run : ls -lta 
+  test_job:
+    needs: build_job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: Dragon-Script
 
-            - name : Read the file
-              run : cat dragon.txt
-            
-            
+      - name: Display structure of downloaded files
+        run: ls -R
 
+      - name: Test the file Exists
+        run: grep -i "dragon" dragon.txt
+
+  deploy_job:
+    needs: build_job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: Dragon-Script
+
+      - name: Display structure of downloaded files
+        run: ls -R
+
+      - name: List files
+        run: ls -ltra
+
+      - name: Read the file
+        run: cat dragon.txt
